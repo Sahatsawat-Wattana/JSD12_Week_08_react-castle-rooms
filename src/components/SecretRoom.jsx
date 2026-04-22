@@ -29,10 +29,9 @@ export default function SecretRoom() {
   }[gamePhase];
 
   return (
-    <div className="flex flex-col justify-center items-center py-10 gap-y-4 bg-gray-700 w-[100%]">
+    <div className="flex flex-col justify-center items-center py-10 gap-y-4 bg-gray-700 w-full">
       <h1>SecretRoom</h1>
 
-      {/* The captive character */}
       {!isRescued ? (
         <div className="flex flex-col items-center gap-2 border-4 border-red-400 rounded-xl p-4">
           <p className="text-red-300 font-bold">
@@ -58,14 +57,14 @@ export default function SecretRoom() {
         </div>
       )}
 
-      {/* Pod built outside — hint to the prisoner */}
+      
       {gamePhase === "pod_built" && (
         <p className="text-purple-300 text-sm animate-pulse">
           You sense something waiting just outside...
         </p>
       )}
 
-      {/* The Escape Pod arrives inside the room */}
+      
       {podIsHere && !isRescued && (
         <div className="flex flex-col items-center gap-3 border-2 border-yellow-400 rounded-xl p-4 w-[80%] bg-gray-600">
           <p className="text-yellow-300 font-semibold">
@@ -78,7 +77,7 @@ export default function SecretRoom() {
                 <span className="text-xs capitalize text-white">{p.name}</span>
               </div>
             ))}
-            {/* Mewtwo boards the pod */}
+            
             {gamePhase === "in_pod" && (
               <div className="flex flex-col items-center">
                 <img
@@ -95,7 +94,7 @@ export default function SecretRoom() {
         </div>
       )}
 
-      {/* Morphing action button — only shown during pod_built, pod_in_room, in_pod */}
+      
       {secretButtonConfig && (
         <button
           onClick={handleSecretRoomAction}
@@ -105,7 +104,7 @@ export default function SecretRoom() {
         </button>
       )}
 
-      {/* Message exchange */}
+      
       <p className="text-purple-300">
         Message from outside:{" "}
         <span className="text-yellow-300">
