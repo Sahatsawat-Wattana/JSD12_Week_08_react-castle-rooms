@@ -1,12 +1,11 @@
 import { useContext } from "react";
-import { QuestionContext } from "../QuestionContext";
-import { AnswerContext } from "../AnswerContext";
-import { PokemonContext } from "../PokemonContext";
+import { MessageContext } from "../context/MessageContext/MessageContext";
+import { PokemonContext } from "../context/PokemonContext/PokemonContext";
 
 export default function SecretRoom() {
-  const { question } = useContext(QuestionContext);
-  const { answer, setAnswer } = useContext(AnswerContext);
-  const { vehicle, gamePhase, handleSecretRoomAction } = useContext(PokemonContext);
+  const {question,answer,setAnswer} = useContext(MessageContext)
+  const { vehicle, gamePhase, handleSecretRoomAction } =
+    useContext(PokemonContext);
 
   const handleAnswer = (e) => {
     setAnswer(e.target.value);
@@ -57,14 +56,12 @@ export default function SecretRoom() {
         </div>
       )}
 
-      
       {gamePhase === "pod_built" && (
         <p className="text-purple-300 text-sm animate-pulse">
           You sense something waiting just outside...
         </p>
       )}
 
-      
       {podIsHere && !isRescued && (
         <div className="flex flex-col items-center gap-3 border-2 border-yellow-400 rounded-xl p-4 w-[80%] bg-gray-600">
           <p className="text-yellow-300 font-semibold">
@@ -77,7 +74,7 @@ export default function SecretRoom() {
                 <span className="text-xs capitalize text-white">{p.name}</span>
               </div>
             ))}
-            
+
             {gamePhase === "in_pod" && (
               <div className="flex flex-col items-center">
                 <img
@@ -94,7 +91,6 @@ export default function SecretRoom() {
         </div>
       )}
 
-      
       {secretButtonConfig && (
         <button
           onClick={handleSecretRoomAction}
@@ -104,7 +100,6 @@ export default function SecretRoom() {
         </button>
       )}
 
-      
       <p className="text-purple-300">
         Message from outside:{" "}
         <span className="text-yellow-300">

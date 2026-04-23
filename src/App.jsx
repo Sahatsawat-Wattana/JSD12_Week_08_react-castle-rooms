@@ -1,9 +1,8 @@
-import { useState,useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import Castle from "./components/Castle";
 import confetti from "canvas-confetti";
-import { QuestionContext } from "./QuestionContext";
-import { AnswerContext } from "./AnswerContext";
-import { PokemonContext } from "./PokemonContext";
+import { MessageContext } from "./context/MessageContext/MessageContext";
+import { PokemonContext } from "./context/PokemonContext/PokemonContext";
 
 const INITIAL_POKEMON = {
   name: "pikachu",
@@ -11,10 +10,8 @@ const INITIAL_POKEMON = {
     "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png",
 };
 
-
 export default function App() {
-  const [question, setQuestion] = useState("");
-  const [answer, setAnswer] = useState("");
+  const {question,setQuestion,answer} = useContext(MessageContext)
   const [helpReceived, setHelpReceived] = useState(false);
   const [rescuePokemon, setRescuePokemon] = useState([]);
   const [gamePhase, setGamePhase] = useState("idle");
@@ -108,11 +105,9 @@ export default function App() {
   const handleQuestion = (e) => {
     setQuestion(e.target.value);
   };
-  
+
   return (
     <>
-      <QuestionContext.Provider value={{ question, setQuestion }}>
-        <AnswerContext.Provider value={{ answer, setAnswer }}>
           <PokemonContext.Provider
             value={{ vehicle, gamePhase, handleSecretRoomAction }}
           >
@@ -140,7 +135,7 @@ export default function App() {
                       <span className="text-xs capitalize">{p.name}</span>
                     </div>
                   ))}
-                  
+
                   {isRescued && (
                     <div className="flex flex-col items-center">
                       <img
@@ -156,7 +151,6 @@ export default function App() {
                 </div>
               </div>
 
-              
               {helpReceived && gamePhase === "idle" && (
                 <div className="flex flex-col items-center gap-1">
                   <p className="text-yellow-300 text-sm">
@@ -171,14 +165,12 @@ export default function App() {
                 </div>
               )}
 
-              
               {gamePhase === "fetching" && (
                 <p className="text-blue-300 animate-pulse">
                   Assembling rescue team...
                 </p>
               )}
 
-              
               {gamePhase === "reinforcements_ready" && (
                 <button
                   onClick={handleBuildPod}
@@ -188,14 +180,12 @@ export default function App() {
                 </button>
               )}
 
-              
               {isRescued && (
                 <p className="text-yellow-300 font-bold text-xl">
                   Mewtwo has been rescued!
                 </p>
               )}
 
-              
               <p className="text-purple-300">
                 Message to the Secret Room:{" "}
                 <span className="text-yellow-300">
@@ -215,9 +205,8 @@ export default function App() {
                 </span>
               </p>
 
-              <Castle/>
+              <Castle />
 
-              
               {showBuildModal && (
                 <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
                   <div className="bg-gray-800 border-2 border-yellow-400 rounded-2xl p-8 flex flex-col items-center gap-4 w-80">
@@ -238,8 +227,6 @@ export default function App() {
               )}
             </div>
           </PokemonContext.Provider>
-        </AnswerContext.Provider>
-      </QuestionContext.Provider>
     </>
   );
 }
